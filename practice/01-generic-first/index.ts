@@ -12,6 +12,12 @@
 // undefined
 
 // Write the generic functions first and last here.
+function first<T>(item: T[]): T | undefined {
+    return item[0];
+}
+function last<T>(items: T[]): T | undefined{
+    return items[items.length - 1];
+}
 
 const num: number | undefined = first([10, 20, 30]);
 const word: string | undefined = last(["a", "b", "c"]);

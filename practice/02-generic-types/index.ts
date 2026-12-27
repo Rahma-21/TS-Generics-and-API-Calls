@@ -12,12 +12,12 @@
 // Ana is 25
 
 // 1. Make wrap generic: it takes a value and returns a list with this value.
-function wrap(value: string): string[] {
+function wrap<T>(value: T): T[] { // we can use [T] instead of T[]
   return [value];
 }
 
 // 2. Make pair generic with two types, T and U.
-function pair(left: string, right: string): [string, string] {
+function pair<T , U>(left: T, right: U): [T, U] {
   return [left, right];
 }
 
@@ -28,3 +28,4 @@ const entry: [string, number] = pair("Ana", 25);
 console.log(numbers[0] + 1);
 console.log(texts[0].toUpperCase());
 console.log(entry[0] + " is " + entry[1]);
+

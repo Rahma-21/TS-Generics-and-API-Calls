@@ -13,6 +13,21 @@
 // undefined
 
 // Write the interface Stack<T> and the function createStack<T>.
+interface Stack<T>{
+    push(item: T): void,
+    pop(): T | undefined,
+    size(): number
+}
+
+function createStack<T>(): Stack<T> {
+    let arr: T[] = [];
+    return {
+        push(item: T){ arr.push(item); },
+        pop(){return arr.pop()},
+        size(){ return arr.length;}
+    }
+}
+
 
 const numbers = createStack<number>();
 numbers.push(1);
