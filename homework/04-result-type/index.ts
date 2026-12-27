@@ -14,6 +14,33 @@ const API = "https://jsonplaceholder.typicode.com";
 
 // Write the type Result<T> and the function safeGet<T>.
 
+type Result<T> =  { ok: true; data: T } | { ok: false; error: string };
+
+async function safeGet<T>(path: string): Promise<Result<T>>{
+
+  try{
+      const response = await fetch(API + path);
+      if(!response.ok){
+        return {
+                 ok: false,
+                 error:"HTTP " + response.status
+
+        }
+      } 
+
+      return {
+         ok: true,
+         data: await response.json()
+      }
+  }
+  catch(error){
+       return{ ok: false,
+              error: "Network error"
+      }
+  
+  }
+}
+
 interface User { name: string; }
 
 async function show(path: string): Promise<void> {
