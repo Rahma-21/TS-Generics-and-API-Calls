@@ -19,9 +19,27 @@ interface User {
   age: number;
 }
 
+function isUser(value: unknown): value is User {
+  return(
+    typeof value === "object" && value !== null &&
+    "name" in value && typeof value.name === "string" &&
+     "age" in value && typeof value.age === "number"
+  )
+}
+
+function parseUsers(text: string): User[] {
+
+  const value: unknown = JSON.parse(text);
+  
+  if(!Array.isArray(value)) return [];
+
+  return value.filter((isUser));
+}
+
 const text = '[{"name":"Ana","age":25},{"name":"Max"},{"name":"Ira","age":"30"},{"name":"Oleh","age":41},null]';
 
 const users = parseUsers(text);
 
 console.log(users.length);
 users.forEach((user) => console.log(user.name + " " + (user.age + 1)));
+ 
